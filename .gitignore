@@ -1,0 +1,10 @@
+venv/
+__pycache__/
+*.pyc
+.env
+data/raw/
+backend/etl/logs/
+*.db
+.pytest_cache/
+node_modules/
+dist/

@@ -1,0 +1,49 @@
+import sys
+import os
+
+sys.path.append(os.path.join(os.path.dirname(__file__), ".."))
+
+from fastapi import FastAPI, Depends
+from sqlalchemy import text
+from sqlalchemy.orm import Session
+
+from database.session import get_db
+
+from api.routes.state_routes import router as state_router
+from api.routes.district_routes import router as district_router
+from api.routes.dashboard_routes import router as dashboard_router
+from digital_twin_engine.router import router as twin_router
+
+app = FastAPI(
+    title="ClimateTwin API",
+    description="AI-Powered Digital Twin of India's Climate — Maharashtra MVP",
+    version="0.1.0",
+)
+
+app.include_router(state_router)
+app.include_router(district_router)
+app.include_router(dashboard_router)
+app.include_router(twin_router)
+
+
+@app.get("/")
+def root():
+    return {
+        "service": "ClimateTwin API",
+        "status": "running",
+        "version": "0.1.0",
+    }
+
+
+@app.get("/health")
+def health_check(db: Session = Depends(get_db)):
+    try:
+        db.execute(text("SELECT 1"))
+        db_status = "connected"
+    except Exception as e:
+        db_status = f"error: {str(e)}"
+
+    return {
+        "api": "healthy",
+        "database": db_status,
+    }
