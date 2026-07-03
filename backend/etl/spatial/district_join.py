@@ -5,8 +5,12 @@ import geopandas as gpd
 from point_builder import build_rainfall_points
 
 
-GEOJSON_PATH = Path("/home/swami/Desktop/dataset/india_district.geojson")
-
+GEOJSON_PATH = (
+    Path(__file__).resolve().parents[3]
+    / "data"
+    / "geojson"
+    / "india_district.geojson"
+)
 
 def load_districts() -> gpd.GeoDataFrame:
     """Load India district polygons."""

@@ -5,7 +5,12 @@ import pandas as pd
 import xarray as xr
 from shapely.geometry import Point
 
-GEOJSON_PATH = Path("/home/swami/Desktop/dataset/india_district.geojson")
+GEOJSON_PATH = (
+    Path(__file__).resolve().parents[3]
+    / "data"
+    / "geojson"
+    / "india_district.geojson"
+)
 RF25_PATH = Path("/home/swami/Desktop/dataset/RF25_ind2025_rfp25.nc")
 
 

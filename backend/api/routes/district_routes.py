@@ -11,13 +11,13 @@ import os
 
 sys.path.append(os.path.join(os.path.dirname(__file__), "../.."))
 
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 from sqlalchemy import func
 
 from database.session import get_db
 from database.models import District, State, RawClimateRecord
-
+from services.district_analytics_service import get_district_analytics
 router = APIRouter(prefix="/api/v1", tags=["districts"])
 
 
@@ -56,3 +56,32 @@ def list_districts(db: Session = Depends(get_db)):
             for r in results
         ],
     }
+@router.get("/districts/{state_code}/{district_name}")
+def district_analytics(
+    state_code: str,
+    district_name: str,
+    db: Session = Depends(get_db),
+):
+    """
+    Returns aggregated analytics for a district.
+    """
+
+    result = get_district_analytics(
+        db,
+        state_code,
+        district_name,
+    )
+
+    if result is None:
+        raise HTTPException(
+            status_code=404,
+            detail="State not found",
+        )
+
+    if result.get("error") == "district_not_found":
+        raise HTTPException(
+            status_code=404,
+            detail="District not found",
+        )
+
+    return result
