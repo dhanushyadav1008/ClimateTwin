@@ -14,7 +14,12 @@ from api.routes.state_routes import router as state_router
 from api.routes.district_routes import router as district_router
 from api.routes.dashboard_routes import router as dashboard_router
 from digital_twin_engine.router import router as twin_router
-
+from api.routes.trends_routes import router as trends_router
+from api.routes.prediction_routes import router as prediction_router
+from api.routes.risk_routes import router as risk_router
+from api.routes.alert_routes import router as alert_router
+from api.routes.compare_routes import router as compare_router
+from api.routes.map_routes import router as map_router
 app = FastAPI(
     title="ClimateTwin API",
     description="AI-Powered Digital Twin of India's Climate — Maharashtra MVP",
@@ -37,7 +42,12 @@ app.include_router(state_router)
 app.include_router(district_router)
 app.include_router(dashboard_router)
 app.include_router(twin_router)
-
+app.include_router(trends_router)
+app.include_router(prediction_router)
+app.include_router(risk_router)
+app.include_router(alert_router)
+app.include_router(compare_router)
+app.include_router(map_router)
 
 @app.get("/")
 def root():
